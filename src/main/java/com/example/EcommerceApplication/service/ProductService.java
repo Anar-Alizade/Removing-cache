@@ -11,9 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import static com.example.EcommerceApplication.constant.ApplicationConstant.CACHE_NAME;
-
-@Slf4j
 @Service
 public class ProductService {
     private final DatabaseRepository databaseRepository;
@@ -31,12 +28,7 @@ public class ProductService {
 
     }
 
-    @Cacheable(
-            value = CACHE_NAME,
-            key = "#id"
-    )
     public ProductDto findById(Long id) {
-        log.info("Cache MISS for taxId: {} — returning data", id);
         ProductEntity entity = databaseRepository
                 .findById(id)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
@@ -57,17 +49,6 @@ public class ProductService {
     public String delete(Long id) {
         databaseRepository.deleteById(id);
         return "Product deleted successfully";
-    }
-
-    @CacheEvict(
-            value = CACHE_NAME, allEntries = true
-    )
-    public void deleteAllFromCache() {
-    }
-
-    @CacheEvict(value = CACHE_NAME, key = "#id")
-    public void deleteFromCacheById(Long id) {
-
     }
 
     public List<ProductDto> findAll() {

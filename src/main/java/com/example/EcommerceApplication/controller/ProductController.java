@@ -60,15 +60,6 @@ public class ProductController {
         }
     }
 
-    @DeleteMapping("/delete/all")
-    public void deleteAll() {
-        productService.deleteAllFromCache();
-    }
-
-    @DeleteMapping("/delete/{id}")
-    public void deleteById(@PathVariable Long id) {
-        productService.deleteFromCacheById(id);
-    }
 }
 
 
