@@ -16,8 +16,6 @@ public class ProductController {
 
     public ProductController(ProductService productService) {
         this.productService = productService;
-
-
     }
 
     @PostMapping
@@ -34,7 +32,6 @@ public class ProductController {
 
             return ResponseEntity.notFound().build();
         }
-
     }
 
     @GetMapping
@@ -61,6 +58,16 @@ public class ProductController {
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @DeleteMapping("/delete/all")
+    public void deleteAll() {
+        productService.deleteAllFromCache();
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void deleteById(@PathVariable Long id) {
+        productService.deleteFromCacheById(id);
     }
 }
 
